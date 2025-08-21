@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Registration Form</title>
+    <style>
+        /* General Body Styling with Dark Blue Background */
+        /* General Body Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #003366; /* Dark Blue Background */
+    color: #fff; /* White text color for readability */
+    overflow: hidden;
+}
+
+/* Form Container Styling */
+.form-container {
+    background: rgba(0, 0, 0, 0.8); /* Transparent black background for the form */
+    border-radius: 15px;
+    padding: 40px;
+    width: 500px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+    animation: form-entry 0.8s ease-in-out forwards;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes form-entry {
+    from {
+        transform: scale(0.95);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.form-container h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* Input and Select Styling */
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+    background-color: #f4f4f9;
+    transition: all 0.3s ease-in-out;
+    font-size: 16px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background-color: #e6e6e6;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.7);
+}
+
+/* Label Styling */
+label {
+    font-size: 14px;
+    position: absolute;
+    top: -18px;
+    left: 10px;
+    color: #aaa;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Button Styling */
+button {
+    width: 100%;
+    padding: 16px;
+    background-color: #4CAF50;
+    color: #fff;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+button:active {
+    background-color: #3e8e41;
+}
+
+/* Logout Button Styling */
+.logout-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 30px;
+    background-color: #ff4d4d;
+    color: white;
+    font-size: 16px;
+    border-radius: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #e60000;
+    transform: scale(1.05);
+}
+
+.logout-btn:active {
+    transform: scale(0.98);
+}
+
+/* Success Message Styling */
+.success-message {
+    text-align: center;
+    color: #28a745;
+    margin-top: 20px;
+    font-weight: bold;
+    display: none;
+}
+
+/* Error Message Styling for Form */
+ul {
+    padding-left: 20px;
+    color: red;
+    font-size: 14px;
+}
+
+ul li {
+    margin: 5px 0;
+}
+
+form .form-group ul {
+    margin-top: 5px;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Form Container with Registration Form -->
+    <!-- <div class="form-container">
+        <h2>Event Registration Form</h2>
+
+        <form id="activity-form" onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label for="club-name">Club Name</label>
+                <input type="text" id="club-name" name="club-name" placeholder="Enter club name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="activity-name">Event Name</label>
+                <input type="text" id="activity-name" name="activity-name" placeholder="Enter activity name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="activity-date">Event Date</label>
+                <input type="date" id="activity-date" name="activity-date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="activity-type">Event Type</label>
+                <select id="activity-type" name="activity-type" class="activity-select" required>
+                    <option value="">Select activity type</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Coding">Coding</option>
+                    <option value="Literature">Literature</option>
+                    <option value="Dance">Dance</option>
+                    <option value="Singing">Singing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="google-form-link">Google Form Link</label>
+                <input type="url" id="google-form-link" name="google-form-link" placeholder="Enter Google form link" required>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="success-message" id="success-message">
+            <h3>Form Submitted Successfully!</h3>
+        </div>
+    </div>
+
+    <a href="/logout" class="logout-btn">Logout</a>
+
+    <script>
+        // Function to handle form submission
+        function submitForm(event) {
+            event.preventDefault(); // Prevent page refresh
+
+            // Show success message after submission
+            document.getElementById('success-message').style.display = 'block';
+
+            // Hide the form
+            document.getElementById('activity-form').style.display = 'none';
+
+            // Here you can write AJAX code to send the form data to your server
+            // For example, you can use fetch or XMLHttpRequest to submit the data to your backend
+        }
+    </script>
+
+</body> -->
+
+<div class="form-container">
+    <h2>Event Registration Form</h2>
+
+    <form method="POST" action="/postlogin">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.clubname.label(for="clubname") }}
+            {{ form.clubname(id="clubname", class="form-control", placeholder="Enter club name") }}
+            {% if form.clubname.errors %}
+                <ul>
+                    {% for error in form.clubname.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.eventname.label(for="eventname") }}
+            {{ form.eventname(id="eventname", class="form-control", placeholder="Enter event name") }}
+            {% if form.eventname.errors %}
+                <ul>
+                    {% for error in form.eventname.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.eventdate.label(for="eventdate") }}
+            {{ form.eventdate(id="eventdate", class="form-control", type="date") }}
+            {% if form.eventdate.errors %}
+                <ul>
+                    {% for error in form.eventdate.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.eventtype.label(for="eventtype") }}  <!-- Correct label generation -->
+            {{ form.eventtype(class="form-control", id="eventtype") }}  <!-- Rendering the dropdown -->
+            
+            {% if form.eventtype.errors %}  <!-- Displaying errors if there are any -->
+                <ul>
+                    {% for error in form.eventtype.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+
+        <div class="form-group">
+            {{ form.googleformlink.label(for="googleformlink") }}
+            {{ form.googleformlink(id="googleformlink", class="form-control", placeholder="Enter Google form link") }}
+            {% if form.googleformlink.errors %}
+                <ul>
+                    {% for error in form.googleformlink.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div>
+                {% for category, message in messages %}
+                    <h3>{{ message }}</h3>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- {% if success_message %}
+        <div class="success-message">
+            <h3>{{ success_message }}</h3>
+        </div>
+    {% endif %} -->
+</div>
+
+
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+</body>
+</html>

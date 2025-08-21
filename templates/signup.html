@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Page - ActivityNest</title>
+  <style>
+    /* Reset some basic styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f7f7f7;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      justify-content: flex-start;
+    }
+    .text-danger {
+    color: red; /* Red text color */
+    font-weight: bold; /* Bold font */
+  }
+
+
+    /* Navbar Styling */
+    .navbar {
+      display: flex;
+      justify-content: space-between; /* Space between items */
+      align-items: center;
+      background-color: #343a40; /* Dark Charcoal Gray */
+      padding: 15px 30px;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    .navbar .website-name {
+      font-size: 36px;
+      font-weight: bold;
+      color: #007bff; /* Blue color for contrast */
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      padding: 10px 20px;
+      margin-left: 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .navbar a:hover {
+      background-color: #495057; /* Slightly lighter charcoal gray */
+      transform: scale(1.05); /* Slightly enlarge on hover */
+    }
+
+    /* Signup Form Styling */
+    .signup-container {
+      display: flex;
+      justify-content: flex-end; /* Align the form to the right */
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-top: 40px; /* Add margin-top for spacing */
+      margin-left: 550px;
+    }
+
+    .signup-form {
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px; /* Reduced size for a better look */
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: #f9f9f9;
+      transition: border 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #007bff;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .signup-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .signup-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .footer-text a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <!-- Website name on the left -->
+    <div class="website-name">ActivityNest</div>
+    
+    <!-- Navbar links aligned to the right -->
+    <div>
+      <a href="/home">Home</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/signin">Sign In</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
+  <!-- Signup form container -->
+  <div class="signup-container">
+    <div class="signup-form">
+      <h2>Create an Account</h2>
+      <form action="/signup" method="POST">
+        {{ form.hidden_tag()}}
+        <div class="input-group">
+          {{form.name.label(for="name")}}
+          {{ form.name(id="name",class="form-control")}}
+
+          {% if form.name.errors %}
+                <ul >
+                  {% for error in form.name.errors %}
+                      <li>
+                        {{ error}}
+                      </li>
+                  {% endfor %}    
+
+
+                </ul>
+          {% endif %} 
+                 
+        </div>
+        <div class="input-group">
+          {{form.email.label(for="email")}}
+          {{ form.email(id="email")}}
+
+          {% if form.email.errors %}
+                <ul class="text-danger">
+                  {% for error in form.email.errors %}
+                      <li>
+                        {{ error}}
+                      </li>
+                  {% endfor %}    
+
+
+                </ul>
+          {% endif %} 
+          <!--<label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>-->
+        </div>
+        <div class="input-group">
+          {{form.password.label(for="password")}}
+          {{ form.password(id="password")}}
+
+          {% if form.password.errors %}
+                <ul>
+                  {% for error in form.password.errors %}
+                      <li>
+                        {{ error}}
+                      </li>
+                  {% endfor %}    
+
+
+                </ul>
+          {% endif %} 
+          <!--<label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>-->
+        </div>
+        <!--<button type="submit" class="signup-btn">Sign Up</button>-->
+        {{ form.submit(class="signup-btn",value="Sign Up")}}
+      </form>
+      <div >
+        <p>Already have an account? <a href="/signin">Login here</a></p>
+       
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

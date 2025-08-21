@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Event - Select Event Type</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #fff;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      color: #fff;
+      animation: blinkTitle 1.5s infinite;
+    }
+
+    .title::before,
+    .title::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background: #ffcc00;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .title::before {
+      left: -60px;
+    }
+
+    .title::after {
+      right: -60px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      color: #000;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 30px;
+      background: #1e1e2f;
+      color: #fff;
+      text-align: center;
+      animation: slideIn 1.5s;
+    }
+
+    .footer h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: #f2f2f2;
+    }
+
+    .footer p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      margin: 10px 0;
+      color: #bbb;
+    }
+
+    .footer-quote {
+      font-style: italic;
+      color: #ffcc00;
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+
+    .footer-decoration {
+      width: 100px;
+      height: 4px;
+      background: #ff9966;
+      margin: 20px auto;
+      border-radius: 10px;
+    }
+
+    @keyframes blinkTitle {
+      0%, 100% {
+        color: #ffcc00;
+        text-shadow: 0 0 10px #ffcc00;
+      }
+      50% {
+        color: #00ffcc;
+        text-shadow: 0 0 10px #00ffcc;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Style for the cards to be clickable */
+    .card a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Return Home Link Styling */
+    .return-home {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      color: #ffcc00;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border: 2px solid #ffcc00;
+      border-radius: 5px;
+      width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .return-home:hover {
+      background-color: #ffcc00;
+      color: #1e1e2f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Select The Event Type</h1>
+    <div class="card-grid">
+      <div class="card">
+        <a href="/sports">
+          <h2>Sports</h2>
+          <p>Participate in exciting sports events and showcase your talent!</p>
+        </a>
+      </div>
+      <div class="card">
+        <a href="/coding">
+          <h2>Coding</h2>
+          <p>Join coding challenges and hackathons to prove your skills!</p>
+        </a>
+      </div>
+      <div class="card">
+        <a href="/literature">
+          <h2>Literature</h2>
+          <p>Dive into the world of words and share your literary creations!</p>
+        </a>
+      </div>
+      <div class="card">
+        <a href="/dance">
+          <h2>Dance</h2>
+          <p>Show your moves and set the stage on fire with your performance!</p>
+        </a>
+      </div>
+      <div class="card">
+        <a href="/singing">
+          <h2>Singing</h2>
+          <p>Let your voice mesmerize the audience in our singing contest!</p>
+        </a>
+      </div>
+    </div>
+    <div class="footer">
+      <h2>Get Inspired</h2>
+      <div class="footer-decoration"></div>
+      <p>“Every great event begins with a spark of inspiration and a touch of creativity.”</p>
+      <p>Let this event be your stage to explore, compete, and shine brighter than ever!</p>
+      <p class="footer-quote">"Talent wins games, but teamwork wins championships."</p>
+    </div>
+
+    <!-- Return to Home Page Link -->
+    <a href="/home" class="return-home">Return to Home Page</a>
+  </div>
+</body>
+</html>
